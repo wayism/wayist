@@ -5,12 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     
     <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
-    <meta name="description" content="{{ .Description | default site.Params.description }}">
-    
+    {{ $description := .Description | default site.Params.description }}
+    <meta name="description" content="{{ $description }}">
+    <link rel="canonical" href="{{ .Permalink }}">
+
     <!-- CSS - try multiple paths to find your CSS file -->
     <link rel="stylesheet" href="{{ "css/main.css" | absURL }}">
     <link rel="stylesheet" href="{{ "css/style.css" | absURL }}">
     <link rel="stylesheet" href="{{ "static/css/main.css" | absURL }}">
+
+    <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+    <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:site_name" content="{{ site.Title }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}">
+    <meta name="twitter:description" content="{{ $description }}">
+
+    {{ if .IsHome }}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "{{ site.Title }}",
+      "url": "{{ site.BaseURL }}",
+      "description": "{{ $description }}"
+    }
+    </script>
+    {{ end }}
 </head>
 
 <body>
